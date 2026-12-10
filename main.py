@@ -1,4 +1,4 @@
-
+from database import save_student
 students = {}
 
 def calculate_grade(percentage):
@@ -42,7 +42,7 @@ def add_student():
         "percentage": percentage,
         "grade": grade
     }
-
+    save_student(name, total, percentage, grade)
     print("Student added successfully!")
 
 
