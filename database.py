@@ -24,3 +24,17 @@ def create_table():
 create_table()
 
 print("Database created successfully!")
+
+def save_student(name, total, percentage, grade):
+    conn = connect_db()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        INSERT INTO students (name, total, percentage, grade)
+        VALUES (?, ?, ?, ?)
+    """, (name, total, percentage, grade))
+
+    conn.commit()
+    conn.close()
+
+    print("Student saved to database successfully!")
