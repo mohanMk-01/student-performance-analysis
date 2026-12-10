@@ -38,3 +38,14 @@ def save_student(name, total, percentage, grade):
     conn.close()
 
     print("Student saved to database successfully!")
+    def get_students():
+    conn = connect_db()
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT * FROM students")
+
+    records = cursor.fetchall()
+
+    conn.close()
+
+    return records
