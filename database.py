@@ -1,0 +1,26 @@
+import sqlite3
+
+def connect_db():
+    conn = sqlite3.connect("students.db")
+    return conn
+
+def create_table():
+    conn = connect_db()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS students (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            total REAL,
+            percentage REAL,
+            grade TEXT
+        )
+    """)
+
+    conn.commit()
+    conn.close()
+
+create_table()
+
+print("Database created successfully!")
