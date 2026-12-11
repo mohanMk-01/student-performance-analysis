@@ -12,6 +12,9 @@ A Python-based application to manage student academic records, calculate marks, 
 - Validate marks and user input
 - View student performance records
 - Store student data using SQLite
+- - Search student records by name
+- Update existing student marks and records
+- Store and retrieve records using SQLiteS
 
 ## 🛠️ Technologies Used
 
