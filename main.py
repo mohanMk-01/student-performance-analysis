@@ -97,6 +97,8 @@ while True:
         display_students()
     elif choice == "3":
         search_student_menu()
+        elif choice == "5":
+    update_student_menu()
     elif choice == "4":
         print("Thank you!")
         break
