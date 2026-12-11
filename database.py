@@ -1,8 +1,11 @@
+
 import sqlite3
+
 
 def connect_db():
     conn = sqlite3.connect("students.db")
     return conn
+
 
 def create_table():
     conn = connect_db()
@@ -21,9 +24,6 @@ def create_table():
     conn.commit()
     conn.close()
 
-create_table()
-
-print("Database created successfully!")
 
 def save_student(name, total, percentage, grade):
     conn = connect_db()
@@ -37,18 +37,18 @@ def save_student(name, total, percentage, grade):
     conn.commit()
     conn.close()
 
-    print("Student saved to database successfully!")
+
 def get_students():
     conn = connect_db()
     cursor = conn.cursor()
 
     cursor.execute("SELECT * FROM students")
-
     records = cursor.fetchall()
 
     conn.close()
-
     return records
+
+
 def search_student(name):
     conn = connect_db()
     cursor = conn.cursor()
@@ -60,8 +60,9 @@ def search_student(name):
 
     record = cursor.fetchone()
     conn.close()
-
     return record
+
+
 def update_student(name, total, percentage, grade):
     conn = connect_db()
     cursor = conn.cursor()
@@ -75,9 +76,10 @@ def update_student(name, total, percentage, grade):
     conn.commit()
     updated = cursor.rowcount
     conn.close()
-
     return updated
-    def delete_student(name):
+
+
+def delete_student(name):
     conn = connect_db()
     cursor = conn.cursor()
 
@@ -89,5 +91,8 @@ def update_student(name, total, percentage, grade):
     conn.commit()
     deleted = cursor.rowcount
     conn.close()
-
     return deleted
+
+
+create_table()
+print("Database created successfully!")
