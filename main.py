@@ -82,6 +82,14 @@ def update_student_menu():
 
     update_student(name, total, percentage, grade)
     print("Student updated successfully!")
+def delete_student_menu():
+    name = input("Enter student name to delete: ")
+    deleted = delete_student(name)
+
+    if deleted:
+        print("Student deleted successfully!")
+    else:
+        print("Student not found!")
 while True:
     print("\n===== STUDENT PERFORMANCE SYSTEM =====")
     print("1. Add Student")
