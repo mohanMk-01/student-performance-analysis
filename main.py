@@ -1,4 +1,4 @@
-from database import save_student, get_students
+from database import save_student, get_students, search_student
 students = {}
 
 def calculate_grade(percentage):
@@ -62,7 +62,8 @@ while True:
     print("\n===== STUDENT PERFORMANCE SYSTEM =====")
     print("1. Add Student")
     print("2. View Students")
-    print("3. Exit")
+    print("3. Search Student")
+    print("4. Exit")
 
     choice = input("Enter your choice: ")
 
@@ -71,17 +72,18 @@ while True:
     elif choice == "2":
         display_students()
     elif choice == "3":
+        search_student_menu()
+    elif choice == "4":
         print("Thank you!")
         break
     else:
         print("Invalid choice. Try again.")
-        def search_student_menu():
+def search_student_menu():
     name = input("Enter student name to search: ")
-
     student = search_student(name)
 
     if student:
-        print("\nID:", student[0])
+        print("ID:", student[0])
         print("Name:", student[1])
         print("Total:", student[2])
         print("Percentage:", student[3])
