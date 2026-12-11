@@ -97,6 +97,7 @@ while True:
     print("3. Search Student")
     print("4. Exit")
     print("5. Update Student")
+    print("6. Delete Student")
     choice = input("Enter your choice: ")
 
     if choice == "1":
@@ -105,8 +106,10 @@ while True:
         display_students()
     elif choice == "3":
         search_student_menu()
-        elif choice == "5":
+   elif choice == "5":
     update_student_menu()
+   elif choice == "6":
+    delete_student_menu()
     elif choice == "4":
         print("Thank you!")
         break
