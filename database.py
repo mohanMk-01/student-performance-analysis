@@ -77,3 +77,17 @@ def update_student(name, total, percentage, grade):
     conn.close()
 
     return updated
+    def delete_student(name):
+    conn = connect_db()
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "DELETE FROM students WHERE name = ?",
+        (name,)
+    )
+
+    conn.commit()
+    deleted = cursor.rowcount
+    conn.close()
+
+    return deleted
