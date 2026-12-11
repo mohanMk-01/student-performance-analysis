@@ -88,7 +88,7 @@ while True:
     print("2. View Students")
     print("3. Search Student")
     print("4. Exit")
-
+    print("5. Update Student")
     choice = input("Enter your choice: ")
 
     if choice == "1":
