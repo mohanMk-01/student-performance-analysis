@@ -75,3 +75,16 @@ while True:
         break
     else:
         print("Invalid choice. Try again.")
+        def search_student_menu():
+    name = input("Enter student name to search: ")
+
+    student = search_student(name)
+
+    if student:
+        print("\nID:", student[0])
+        print("Name:", student[1])
+        print("Total:", student[2])
+        print("Percentage:", student[3])
+        print("Grade:", student[4])
+    else:
+        print("Student not found!")
