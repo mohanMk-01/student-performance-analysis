@@ -1,4 +1,4 @@
-from database import save_student, get_students, search_student, update_student
+from database import save_student, get_students, search_student, update_student, delete_student
 students = {}
 
 def calculate_grade(percentage):
