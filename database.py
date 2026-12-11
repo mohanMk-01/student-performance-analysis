@@ -49,3 +49,16 @@ def save_student(name, total, percentage, grade):
     conn.close()
 
     return records
+    def search_student(name):
+    conn = connect_db()
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "SELECT * FROM students WHERE name = ?",
+        (name,)
+    )
+
+    record = cursor.fetchone()
+    conn.close()
+
+    return record
