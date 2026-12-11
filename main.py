@@ -56,8 +56,32 @@ def display_students():
         print("Total:", details["total"])
         print("Percentage:", details["percentage"])
         print("Grade:", details["grade"])
+def update_student_menu():
+    name = input("Enter student name to update: ")
+    student = search_student(name)
 
+    if not student:
+        print("Student not found!")
+        return
 
+    marks = []
+    for i in range(1, 6):
+        while True:
+            try:
+                mark = float(input(f"Enter subject {i} marks: "))
+                if 0 <= mark <= 100:
+                    marks.append(mark)
+                    break
+                print("Marks must be between 0 and 100.")
+            except ValueError:
+                print("Enter a valid number.")
+
+    total = sum(marks)
+    percentage = total / 5
+    grade = calculate_grade(percentage)
+
+    update_student(name, total, percentage, grade)
+    print("Student updated successfully!")
 while True:
     print("\n===== STUDENT PERFORMANCE SYSTEM =====")
     print("1. Add Student")
