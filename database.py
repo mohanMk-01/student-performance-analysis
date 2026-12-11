@@ -38,7 +38,7 @@ def save_student(name, total, percentage, grade):
     conn.close()
 
     print("Student saved to database successfully!")
-    def get_students():
+def get_students():
     conn = connect_db()
     cursor = conn.cursor()
 
@@ -49,7 +49,7 @@ def save_student(name, total, percentage, grade):
     conn.close()
 
     return records
-    def search_student(name):
+def search_student(name):
     conn = connect_db()
     cursor = conn.cursor()
 
@@ -62,3 +62,18 @@ def save_student(name, total, percentage, grade):
     conn.close()
 
     return record
+def update_student(name, total, percentage, grade):
+    conn = connect_db()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        UPDATE students
+        SET total = ?, percentage = ?, grade = ?
+        WHERE name = ?
+    """, (total, percentage, grade, name))
+
+    conn.commit()
+    updated = cursor.rowcount
+    conn.close()
+
+    return updated
